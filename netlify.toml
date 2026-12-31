@@ -1,6 +1,8 @@
+# All files sit side by side in GitHub. During each deploy, this step
+# sorts them into the folders Netlify needs (public/ and netlify/).
 [build]
+  command = "mkdir -p public/instructor netlify/functions netlify/lib && cp index.html welcome.mp4 public/ && cp instructor.html public/instructor/index.html && cp resume.mjs instructor.mjs cleanup.mjs netlify/functions/ && cp common.mjs netlify/lib/common.mjs"
   publish = "public"
-  command = "echo 'No build step needed'"
 
 [functions]
   directory = "netlify/functions"
